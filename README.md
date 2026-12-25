@@ -67,6 +67,8 @@ The FIFO RTL (`RTL/fifoo.v`) includes:
 
 ## 5. Repository Structure
 
+## 5. Repository Structure
+
 ```text
 Synchronous-FIFO-RTL-to-GDSII-Flow/
 │
@@ -111,7 +113,7 @@ Synchronous-FIFO-RTL-to-GDSII-Flow/
 
 ## 6. ASIC RTL-to-GDSII Design Flow
 
-The following diagram represents the major implementation stages of the project.
+The following flow represents the major implementation stages used in this project.
 
 ```mermaid
 flowchart TD
@@ -125,6 +127,7 @@ flowchart TD
     H --> I["Signoff"]
     I --> J["Reports and Implementation Outputs"]
 ```
+
 
 ## 7. Physical Design Implementation Stages
 
