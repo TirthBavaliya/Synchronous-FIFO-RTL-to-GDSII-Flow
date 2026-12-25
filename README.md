@@ -67,8 +67,6 @@ The FIFO RTL (`RTL/fifoo.v`) includes:
 
 ## 5. Repository Structure
 
-## 5. Repository Structure
-
 ```text
 Synchronous-FIFO-RTL-to-GDSII-Flow/
 │
