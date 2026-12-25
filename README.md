@@ -1,30 +1,74 @@
-# Synchronous-FIFO-RTL-to-GDSII-Flow
-# 🚀 Synchronous FIFO: RTL-to-GDSII Flow
+# Synchronous FIFO – RTL-to-GDSII Implementation Flow
 
-A complete RTL-to-GDSII implementation of a **Synchronous FIFO** using an ASIC design flow. This project demonstrates the complete physical design process—from RTL design and logic synthesis to floorplanning, placement, clock tree synthesis (CTS), routing, signoff, and final synthesis outputs.
+A **16-depth, 8-bit Synchronous FIFO** designed in Verilog and implemented through an ASIC RTL-to-GDSII physical design flow using Synopsys Design Compiler and Synopsys IC Compiler II (ICC2).
 
----
-
-## 📌 Project Overview
-
-A Synchronous FIFO (First-In First-Out) is a memory buffer where both read and write operations are controlled by the same clock. This project implements the FIFO in Verilog and takes it through the complete ASIC implementation flow.
+This project demonstrates RTL design, logic synthesis, floorplanning, power planning, placement, Clock Tree Synthesis (CTS), routing, and signoff.
 
 ---
 
-## 🛠️ Tools Used
+## 1. Project Overview
 
-- Verilog HDL
-- Synopsys Design Compiler (DC)
-- Synopsys ICC2
-- Static Timing Analysis (STA)
-- TCL Scripting
+A Synchronous FIFO (First-In First-Out) is a memory buffer in which read and write operations are controlled by the same clock.
 
----
+Data is written into the FIFO in sequential order and read out in the same order.
 
-# 📂 Repository Structure
+The FIFO design includes:
+- Write and read control logic.
+- FIFO memory array.
+- Read and write pointers.
+- Full and empty status flags.
+- Read and write error flags.
+- Pointer wrap-around logic.
 
-```
-Synchronous-FIFO-RTL-to-GDSII-Flow
+## 2. FIFO Specifications
+
+| Parameter | Value |
+|---|---|
+| FIFO Type | Synchronous FIFO |
+| Data Width | 8 bits |
+| FIFO Depth | 16 locations |
+| Pointer Width | 4 bits |
+| Total Storage | 128 bits |
+| Clock | Single clock |
+| Reset | Synchronous, active-high |
+| Memory Read | Synchronous |
+| Memory Write | Synchronous |
+
+**Storage calculation:**
+
+Total Storage = FIFO Depth × Data Width
+
+= 16 × 8 = **128 bits**
+
+## 3. RTL Design Features
+
+The FIFO RTL (`RTL/fifoo.v`) includes:
+
+- **Write Pointer:** Tracks the memory location for the next write operation.
+- **Read Pointer:** Tracks the memory location for the next read operation.
+- **Full Flag:** Indicates when the FIFO cannot accept another write.
+- **Empty Flag:** Indicates when the FIFO has no valid data to read.
+- **Write Error Flag:** Indicates an attempted write when the FIFO is full.
+- **Read Error Flag:** Indicates an attempted read when the FIFO is empty.
+- **Pointer Wrap-Around:** Both pointers return to zero after reaching the last memory location.
+- **Toggle Flags:** Help distinguish full and empty conditions when read and write pointers are equal.
+- **Sequential Status Generation:** Uses next-pointer calculations to update full and empty flags.
+
+## 4. Tools Used
+
+| Tool / Technology | Purpose |
+|---|---|
+| Verilog HDL | RTL design |
+| Synopsys Design Compiler | Logic synthesis |
+| Synopsys ICC2 | Physical design implementation |
+| TCL Scripting | Automation of design flow |
+| Static Timing Analysis | Timing analysis |
+| SDC | Timing constraints |
+
+## 5. Repository Structure
+
+```text
+Synchronous-FIFO-RTL-to-GDSII-Flow/
 │
 ├── Images/
 │   ├── floorplanning.png
@@ -65,109 +109,154 @@ Synchronous-FIFO-RTL-to-GDSII-Flow
 └── README.md
 ```
 
----
+## 6. ASIC RTL-to-GDSII Design Flow
 
-# 🔄 ASIC Design Flow
+The following flow represents the major implementation stages used in this project.
 
-```
-RTL Design
-     │
-     ▼
-Logic Synthesis
-     │
-     ▼
-Floorplanning
-     │
-     ▼
-Power Planning
-     │
-     ▼
-Placement
-     │
-     ▼
-Clock Tree Synthesis (CTS)
-     │
-     ▼
-Routing
-     │
-     ▼
-Signoff
-     │
-     ▼
-Mapped Netlist & Reports
+```mermaid
+flowchart TD
+    A["RTL Design (Verilog)"] --> B["Logic Synthesis"]
+    B --> C["Gate-Level Netlist"]
+    C --> D["Floorplanning"]
+    D --> E["Power Planning"]
+    E --> F["Placement"]
+    F --> G["Clock Tree Synthesis (CTS)"]
+    G --> H["Routing"]
+    H --> I["Signoff"]
+    I --> J["Reports and Implementation Outputs"]
 ```
 
----
+## 7. Physical Design Implementation Stages
 
-# 📊 Reports Generated
+### 7.1 Floorplanning
 
-- Area Report
-- Timing Report
-- Power Report
-- Constraint Report
-- QoR (Quality of Results) Report
+Floorplanning defines the initial physical layout of the design, including the core and die area.
 
----
+![Floorplanning](./Images/floorplanning.png)
 
-# 📷 Physical Design Stages
+### 7.2 Floorplan Utilization
 
-### Floorplanning
-![](Images/floorplanning.png)
+Floorplan utilization represents the amount of core area occupied by standard cells.
 
-### Floorplan Utilization
-![](Images/after%20floor%20plan%20utilization.png)
+![Floorplan Utilization](./Images/after%20floor%20plan%20utilization.png)
 
-### Power Planning
-![](Images/powerplanning.png)
+### 7.3 Power Planning
 
-### After Power Planning
-![](Images/after%20power%20planning.png)
+Power planning establishes the power distribution network to deliver power and ground to the design.
 
-### Placement
-![](Images/placement.png)
+![Power Planning](./Images/powerplanning.png)
 
-### Clock Tree Synthesis (CTS)
-![](Images/CTS.png)
+### 7.4 After Power Planning
 
-### Routing
-![](Images/route.png)
+This stage shows the design after the power distribution network has been created.
 
-### Signoff
-![](Images/signoff.png)
+![After Power Planning](./Images/after%20power%20planning.png)
 
----
+### 7.5 Placement
 
-# 📁 Outputs
+Placement determines the physical locations of standard cells within the core area.
 
-The generated synthesis outputs include:
+![Placement](./Images/placement.png)
 
-- Gate-level mapped netlist (.vg)
-- Mapped SDC file
+### 7.6 Clock Tree Synthesis (CTS)
 
----
+CTS builds the clock distribution network to deliver the clock signal to sequential elements while controlling clock skew.
 
-# ▶️ How to Run
+![Clock Tree Synthesis](./Images/CTS.png)
 
-1. Perform RTL synthesis using `dc.tcl`.
-2. Run ICC2 physical design scripts sequentially:
-   - 01_setup.tcl
-   - 02_netlist_read.tcl
-   - 03_floorplan.tcl
-   - 04_power_planning.tcl
-   - 05_placement.tcl
-   - 06_clock.tcl
-   - 07_route.tcl
-   - 08_signoff_outputs.tcl
-3. Review generated reports and outputs.
+### 7.7 Routing
 
----
+Routing connects the placed standard cells using metal interconnects according to the design connectivity.
 
-# 👨‍💻 Author
+![Routing](./Images/route.png)
+
+### 7.8 Signoff
+
+Signoff involves checking the implemented design against relevant physical and timing requirements.
+
+![Signoff](./Images/signoff.png)
+
+## 8. Reports Generated
+
+The project includes the following reports:
+
+| Report | Purpose |
+|---|---|
+| `report_area.rpt` | Provides information about cell area and design area |
+| `report_timing.rpt` | Provides timing-path information |
+| `report_power.rpt` | Provides power analysis information |
+| `report_constraints.rpt` | Provides information about design constraints |
+| `report_qor.rpt` | Provides Quality of Results information |
+
+These reports help evaluate the synthesized and implemented design.
+
+## 9. Outputs
+
+The `Outputs/` directory contains:
+
+**1. `fifoo_mapped.vg`**
+
+Gate-level mapped netlist generated after logic synthesis. It represents the synthesized design using library cells.
+
+**2. `fifoo_mapped.sdc`**
+
+Synopsys Design Constraints file containing timing and design constraints used in the implementation flow.
+
+## 10. How to Run
+
+The project scripts are organized in the order of the physical design flow.
+
+**Step 1: RTL Synthesis**
+
+Run the synthesis script using Synopsys Design Compiler:
+
+```tcl
+dc_shell -f Scripts/dc.tcl
+```
+
+**Step 2: Physical Design**
+
+Open Synopsys ICC2 and execute the physical design scripts in sequence:
+
+1. `01_setup.tcl`
+2. `02_netlist_read.tcl`
+3. `03_floorplan.tcl`
+4. `04_power_planning.tcl`
+5. `05_placement.tcl`
+6. `06_clock.tcl`
+7. `07_route.tcl`
+8. `08_signoff_outputs.tcl`
+
+**Step 3: Review Results**
+
+Review the generated reports and output files to analyze the implementation.
+
+*Note: Tool installation, technology libraries, technology files, and design paths must be configured according to your EDA environment before running the scripts.*
+
+## 11. Key Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Designing a synchronous FIFO using Verilog HDL.
+- Understanding FIFO pointers, memory operations, and status flags.
+- Performing RTL logic synthesis.
+- Understanding the ASIC physical design flow.
+- Working with floorplanning and power planning.
+- Understanding standard-cell placement and CTS.
+- Understanding routing and signoff.
+- Analyzing area, timing, power, and QoR reports.
+- Working with TCL scripts and SDC constraints.
+
+## 12. Conclusion
+
+This project demonstrates the RTL design of a synchronous FIFO and its implementation through major stages of the ASIC physical design flow.
+
+It provided practical exposure to logic synthesis, physical implementation, timing constraints, and design reports using Synopsys EDA tools.
+
+## 13. Author
 
 **Tirth Bavaliya**
 
-Electronics & Communication Engineering (ECE)
+Electronics and Communication Engineering (ECE)
 
-Interested in RTL Design | Physical Design | ASIC Design | VLSI
-
----
+Interested in RTL Design | Design Verification | ASIC Design | VLSI
