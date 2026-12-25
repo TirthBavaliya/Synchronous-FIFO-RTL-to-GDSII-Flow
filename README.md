@@ -13,12 +13,12 @@ A Synchronous FIFO (First-In First-Out) is a memory buffer in which read and wri
 Data is written into the FIFO in sequential order and read out in the same order.
 
 The FIFO design includes:
-- Write and read control logic.
-- FIFO memory array.
-- Read and write pointers.
-- Full and empty status flags.
-- Read and write error flags.
-- Pointer wrap-around logic.
+- Write and read control logic
+- FIFO memory array
+- Read and write pointers
+- Full and empty status flags
+- Read and write error flags
+- Pointer wrap-around logic
 
 ## 2. FIFO Specifications
 
@@ -111,7 +111,7 @@ Synchronous-FIFO-RTL-to-GDSII-Flow/
 
 ## 6. ASIC RTL-to-GDSII Design Flow
 
-The following flow represents the major implementation stages used in this project.
+The following diagram represents the major implementation stages of the project.
 
 ```mermaid
 flowchart TD
@@ -132,49 +132,65 @@ flowchart TD
 
 Floorplanning defines the initial physical layout of the design, including the core and die area.
 
-![Floorplanning](./Images/floorplanning.png)
+<p align="center">
+  <img src="./Images/floorplanning.png" width="100%" alt="Floorplanning"/>
+</p>
 
 ### 7.2 Floorplan Utilization
 
 Floorplan utilization represents the amount of core area occupied by standard cells.
 
-![Floorplan Utilization](./Images/after%20floor%20plan%20utilization.png)
+<p align="center">
+  <img src="./Images/after%20floor%20plan%20utilization.png" width="100%" alt="Floorplan Utilization"/>
+</p>
 
 ### 7.3 Power Planning
 
 Power planning establishes the power distribution network to deliver power and ground to the design.
 
-![Power Planning](./Images/powerplanning.png)
+<p align="center">
+  <img src="./Images/powerplanning.png" width="100%" alt="Power Planning"/>
+</p>
 
 ### 7.4 After Power Planning
 
 This stage shows the design after the power distribution network has been created.
 
-![After Power Planning](./Images/after%20power%20planning.png)
+<p align="center">
+  <img src="./Images/after%20power%20planning.png" width="100%" alt="After Power Planning"/>
+</p>
 
 ### 7.5 Placement
 
 Placement determines the physical locations of standard cells within the core area.
 
-![Placement](./Images/placement.png)
+<p align="center">
+  <img src="./Images/placement.png" width="100%" alt="Placement"/>
+</p>
 
 ### 7.6 Clock Tree Synthesis (CTS)
 
 CTS builds the clock distribution network to deliver the clock signal to sequential elements while controlling clock skew.
 
-![Clock Tree Synthesis](./Images/CTS.png)
+<p align="center">
+  <img src="./Images/CTS.png" width="100%" alt="Clock Tree Synthesis"/>
+</p>
 
 ### 7.7 Routing
 
 Routing connects the placed standard cells using metal interconnects according to the design connectivity.
 
-![Routing](./Images/route.png)
+<p align="center">
+  <img src="./Images/route.png" width="100%" alt="Routing"/>
+</p>
 
 ### 7.8 Signoff
 
 Signoff involves checking the implemented design against relevant physical and timing requirements.
 
-![Signoff](./Images/signoff.png)
+<p align="center">
+  <img src="./Images/signoff.png" width="100%" alt="Signoff"/>
+</p>
 
 ## 8. Reports Generated
 
@@ -206,15 +222,15 @@ Synopsys Design Constraints file containing timing and design constraints used i
 
 The project scripts are organized in the order of the physical design flow.
 
-**Step 1: RTL Synthesis**
+### Step 1: RTL Synthesis
 
 Run the synthesis script using Synopsys Design Compiler:
 
-```tcl
+```bash
 dc_shell -f Scripts/dc.tcl
 ```
 
-**Step 2: Physical Design**
+### Step 2: Physical Design
 
 Open Synopsys ICC2 and execute the physical design scripts in sequence:
 
@@ -227,7 +243,7 @@ Open Synopsys ICC2 and execute the physical design scripts in sequence:
 7. `07_route.tcl`
 8. `08_signoff_outputs.tcl`
 
-**Step 3: Review Results**
+### Step 3: Review Results
 
 Review the generated reports and output files to analyze the implementation.
 
